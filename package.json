@@ -1,0 +1,7 @@
+{
+  "name": "budget-watch-legal",
+  "private": true,
+  "scripts": {
+    "check:rules": "node scripts/check-rules.mjs"
+  }
+}

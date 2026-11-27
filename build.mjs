@@ -1,6 +1,7 @@
 // Builds the static legal site (index.html, privacy/, terms/) from the app's data/legal.ts.
 // Usage: node build.mjs [path/to/legal.ts]   (default: ../Budget-Watch/data/legal.ts)
 // Needs Node 22.18+ (built-in TypeScript type stripping). Only privacyPolicy and termsOfUse are published.
+// The rules/ folder is not built: it is published as-is from the repo root, so the URL is /rules/rules.json (only the HTML pages are generated).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
