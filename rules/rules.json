@@ -1,1 +1,19 @@
-{"schemaVersion": 1, "version": 1, "formats": []}
+{
+  "schemaVersion": 1,
+  "version": 2,
+  "formats": [
+    {
+      "id": "bwtest-debit",
+      "pattern": "^BWTEST debit {money} at TestShop",
+      "flags": "i",
+      "type": "expense",
+      "merchant": { "label": "TestShop" },
+      "category": "shopping",
+      "sample": {
+        "title": "BWTEST",
+        "text": "BWTEST debit 123.45 at TestShop",
+        "expected": { "type": "expense", "amount": 123.45, "merchant": "TestShop", "category": "shopping" }
+      }
+    }
+  ]
+}
