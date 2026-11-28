@@ -1,0 +1,59 @@
+# Checks rules/rules.json against the app's parser, then publishes the site only if the check passes.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # no pull_request trigger, so forks never reach the deploy key
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: budget-watch-legal
+      # The app repo is private: read it with a read-only deploy key. Only the parser files are fetched.
+      - uses: actions/checkout@v4
+        with:
+          repository: Sandaru17513/Budget-Watch
+          ref: main
+          path: Budget-Watch
+          ssh-key: ${{ secrets.APP_REPO_DEPLOY_KEY }}
+          sparse-checkout: |
+            lib
+            data
+            scripts/parser-samples
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check:rules
+        working-directory: budget-watch-legal
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Publish only the site files, not scripts or the workflow
+      - run: |
+          mkdir _site
+          cp -r index.html privacy terms rules .nojekyll _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

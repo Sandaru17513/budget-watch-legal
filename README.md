@@ -22,3 +22,16 @@ The app downloads `rules/rules.json` (`https://sandaru17513.github.io/budget-wat
 Roll back: re-publish the previous `rules/rules.json` (`git revert` the change and push).
 
 File shape and rules: the app's `docs/parsers/notification-formats.md` ("Remote rules").
+
+## Publishing check
+
+Every push to `main` runs `.github/workflows/pages.yml`. It checks `rules/rules.json` against the app's parser on the app repo's `main` branch, and publishes the site only if the check passes. A red X in the Actions tab means nothing was published: fix the problem and push again.
+
+Deploy key setup (the app repo is private, so the check reads it with a read-only deploy key):
+
+1. Generate a key pair: `ssh-keygen -t ed25519 -N "" -C "budget-watch-legal pages check" -f bw_legal_deploy`.
+2. Public half (`bw_legal_deploy.pub`): app repo Sandaru17513/Budget-Watch, Settings, Deploy keys, add it with "Allow write access" left unchecked.
+3. Private half (`bw_legal_deploy`): this repo, Settings, Secrets and variables, Actions, new secret `APP_REPO_DEPLOY_KEY`.
+4. In this repo, Settings, Pages, set Source to "GitHub Actions".
+
+Parser changes take effect in the check only after the app's `main` is updated.
