@@ -1,1 +1,1 @@
-{"schemaVersion": 1, "version": 5, "formats": []}
+{"schemaVersion": 1, "version": 6, "formats": [{"id": "bwbroken-test", "pattern": "BWBROKEN debit {money} at X", "flags": "i", "type": "expense", "merchant": {"label": "Test"}, "category": "shopping", "sample": {"title": "Test", "text": "Completely different text 100.00", "expected": {"type": "expense", "amount": 100, "merchant": "Test", "category": "shopping"}}}]}
