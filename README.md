@@ -35,3 +35,5 @@ Deploy key setup (the app repo is private, so the check reads it with a read-onl
 4. In this repo, Settings, Pages, set Source to "GitHub Actions".
 
 Parser changes take effect in the check only after the app's `main` is updated.
+
+If a run's check passes but deploy fails with "No artifacts named github-pages found" (a GitHub timing glitch), start a fresh run: Actions > pages > Run workflow. Do not use "Re-run failed jobs"; it creates a duplicate artifact and fails again.
