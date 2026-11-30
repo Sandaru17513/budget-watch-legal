@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | Budget Watch</title>
-<meta name="description" content="Budget Watch Privacy Policy. Last updated 26 November 2026.">
+<meta name="description" content="Budget Watch Privacy Policy. Last updated 30 November 2026.">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--fg:#1c1c1e;--muted:#636366;--line:#e5e5ea;--link:#0a6b3d}
 @media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#f2f2f7;--muted:#a1a1a6;--line:#2c2c2e;--link:#5ad58f}}
@@ -25,7 +25,7 @@ ul.docs{padding-left:1.2rem}
 <main>
 <p class="muted"><a href="../">Budget Watch</a></p>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: 26 November 2026</p>
+<p class="muted">Last updated: 30 November 2026</p>
 <section>
 <h2>Who we are</h2>
 <p>Budget Watch is a personal budgeting app provided by H. Sandaru Bhagya Senarath, an individual developer (&quot;we&quot;, &quot;us&quot;). This policy explains what information the app handles, where it is kept and what choices you have.</p>
@@ -40,7 +40,7 @@ ul.docs{padding-left:1.2rem}
 </section>
 <section>
 <h2>Where your data is stored</h2>
-<p>Only on your phone: your budgeting data listed above, your display name, your settings (currency, appearance, reminders, hidden amounts, icons and your last 5 searches) and pending detected items (see below). We have no account system and no server for it. We do not receive or store any of it.</p>
+<p>Only on your phone: your budgeting data listed above, your display name, your settings (currency, appearance, reminders, hidden amounts, icons and your last 5 searches) and pending detected items (see below). We have no account system and no server for it. The downloaded rules file contains no personal data. We do not receive or store any of it.</p>
 <p>Android&#39;s automatic backup is disabled for the app. If you uninstall the app or lose your phone, the data is gone unless you made a backup to your own Google Drive (see below). We cannot recover it.</p>
 </section>
 <section>
@@ -58,7 +58,9 @@ ul.docs{padding-left:1.2rem}
 </section>
 <section>
 <h2>Receipt scanning and camera</h2>
-<p>Receipt scanning is an optional feature that may not be available in every version of the app. When it is available, the camera is used only when you scan a receipt. Text is recognised on your device with Google ML Kit. The first time you use it, a text recognition model may be downloaded from Google. Receipt photos are not uploaded. The app deletes the photo from its temporary storage once the text has been read or the scan is cancelled.</p>
+<p>Receipt scanning is an optional beta feature. It is off until you turn it on in Settings. When it is on, the camera is used only when you scan a receipt. Text is read on your phone by Google ML Kit. The first time you use it, a text recognition model may be downloaded from Google. Receipt photos are not uploaded.</p>
+<p>The one exception is when you tap Submit for review on a scanned receipt. That opens your email app with the photo, the recognised text and the detected details attached, addressed to the developer. Nothing is sent unless you press Send in your email app. The email also includes the app version, your phone&#39;s language setting and your currency setting.</p>
+<p>The app deletes the photo from its temporary storage when the form is saved or closed, and after you submit it for review.</p>
 </section>
 <section>
 <h2>Clipboard</h2>
@@ -70,8 +72,13 @@ ul.docs{padding-left:1.2rem}
 <p>We use it only to improve how transactions are detected. Nothing is sent automatically, and the app has no server that receives it.</p>
 </section>
 <section>
+<h2>Format updates</h2>
+<p>To recognise new bank message formats, the app downloads a small public rules file from our website on GitHub Pages, at most once a day. The request contains no personal data, and your messages are never sent. GitHub, as the host of the website, can see your IP address.</p>
+<p>You can turn this off in Settings &gt; Transaction detection &gt; Download format updates. The app then uses only the formats built into it.</p>
+</section>
+<section>
 <h2>Third parties</h2>
-<p>Google provides the ML Kit text recognition model used for receipt scanning, and Google Sign-In and Google Drive if you use backup.</p>
+<p>Google provides the ML Kit text recognition model used for receipt scanning, and Google Sign-In and Google Drive if you use backup. GitHub hosts the rules file described under Format updates.</p>
 <p>The app has no analytics, no crash reporting and no advertising. We do not sell your data or share it for marketing.</p>
 </section>
 <section>
